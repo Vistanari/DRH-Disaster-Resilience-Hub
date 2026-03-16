@@ -1,60 +1,97 @@
-/* 1. Global Styles */
+/* GLOBAL SETUP */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: #0f0f0f; /* Deep black */
-    color: #e0e0e0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     margin: 0;
-    padding: 40px;
+    padding: 0;
+    background-color: #ffffff;
+    color: rgb(0, 0, 9);
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* LEFT LOGO: EXACTLY 1/3 OF THE SCREEN */
+body::before {
+    content: "";
+    position:fixed;
+    top: 0;
+    left: 0;
+    right: 10cm;
+    width: 33.33vw;
+    height: 700px;
+
+    background-image: url('https://th.bing.com/th/id/OIP.v0HEHmhlpuuWXXfWbe1yUQHaGf?w=212&h=185&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    background-color: rgb(247, 247, 249);
+    opacity: 0.9;
+    z-index: -1;
+}
+
+/* RIGHT INFO BAR */
+.student-info {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 3cm;
+    height: 100vh;
+
+    background-color: #ffffff;   /* purple like sample */
+    border-left: 1px solid #000;
+    color: rgb(0, 0, 0);
+
     display: flex;
     flex-direction: column;
-    align-items: center;
-}
-    {background-image: url}
-/* 2. Header Style */
-header {
+    justify-content: center;
     text-align: center;
-    margin-bottom: 50px;
-    border-left: 5px solid #ff3333; /* Red danger accent */
+    font-weight: bold;
+    z-index: 1000;
+}
+
+header, section {
+    margin-left: 20%; 
+    margin-right: calc(3cm + 40px)
+    width: auto;
+    max-width: 1000px;
+    position: relative;
+    z-index: 2;
+}
+
+header {
+    margin-top: 60px;
+    border-left: 5px solid #ff3333;
     padding-left: 20px;
 }
 
+section {
+    background: rgba(22, 7, 47, 0.85);
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 12px;
+    border: 1px solid #333;
+}
+
+/* COLORS & HEADINGS */
 h1 {
     font-size: 3rem;
     color: #ff3333;
     text-transform: uppercase;
-    letter-spacing: 2px;
 }
 
-/* 3. Section Containers */
-section {
-    max-width: 800px;
-    width: 100%;
-    background: #1a1a1a;
-    padding: 30px;
-    margin-bottom: 30px;
-    border-radius: 12px;
-    border: 1px solid #333;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+h2 {
+    color: #ffcc00;
+    border-bottom: 1px solid #444;
 }
 
-/* Hover Effect: Makes the site feel interactive */
-section:hover {
-    transform: scale(1.02);
-    box-shadow: 0 10px 20px rgba(255, 51, 51, 0.2);
-    border-color: #ff3333;
+h3 {
+    color: #00ccff;
 }
 
-/* 4. Heading Colors */
-h2 { color: #ffcc00; border-bottom: 1px solid #444; padding-bottom: 10px; }
-h3 { color: #00ccff; }
-h4 { color: #ff3333; margin-top: 25px; }
-
-/* 5. The Animations */
-@keyframes slideIn {
-    from { opacity: 0; transform: translateX(-50px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
-section {
-    animation: slideIn 0.8s ease-out forwards;
+h4 {
+    color: #ff3333;
 }
